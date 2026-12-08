@@ -11,6 +11,10 @@ lines up Kafka lag, KEDA's external metric, the Horizontal Pod Autoscaler's
 [Evaluation results](docs/experiment.md#measured-result) ·
 [Investigation skill](skills/kafka-scaling/SKILL.md)
 
+## Status
+
+**Completed November 2026.** In [one comparison on five synthetic Kafka/KEDA snapshots](docs/experiment.md#measured-result), HolmesGPT matched the offline runbook: both identified the partition cap and the CPU scheduling block. Both returned `unknown` for a missing metric, a stale metric, or evidence from the wrong consumer group.
+
 ## Try it
 
 From the repo root, with Python 3.11 or newer:
@@ -36,7 +40,7 @@ Each replay prints the evidence pointers and the reads the runbook made.
 Add `--json` to either command for machine-readable results. `unknown` is a
 valid replay result, not a CLI error.
 
-## What's built, and what's next
+## Runbook and model comparison
 
 Replay recomputes the **deterministic baseline**. The optional
 [HolmesGPT experiment](docs/experiment.md) uses a [reusable investigation
@@ -47,15 +51,12 @@ is no live cluster collector.
 the scaler metric, and [HolmesGPT](https://holmesgpt.dev/latest/reference/skills/)
 already supports troubleshooting skills and evaluations. `python -m
 experiment.compare` runs the five-case baseline. Add `--model` for a paired
-run. In one live run, GPT-5.4 nano and the runbook both passed all five
-synthetic cases. See the [results and agent replay](docs/experiment.md#measured-result).
+run. See the [results and agent replay](docs/experiment.md#measured-result).
 
 See [the design](docs/design.md) for the snapshot contract, diagnosis rules,
 and how to extend the evaluation.
 
-**Next milestone:** [capture and replay one incident from a running local
-Kafka/KEDA cluster](docs/roadmap.md). Kafka On-Call stays independent; Failure
-Lab can use its investigation skill and reports without replacing this repo.
+The runbook also identified the CPU scheduling block in [Failure Lab’s recorded cluster snapshot](https://github.com/mosTavassoli/failure-lab/blob/9d82d64/lab/kind/README.md#verified-local-run).
 
 ## Tests
 
